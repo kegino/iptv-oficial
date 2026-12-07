@@ -2,6 +2,7 @@ import { MessageCircle } from "lucide-react";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 interface WhatsAppButtonProps {
+  href?: string;
   keyword?: string;
   label?: string;
   variant?: "primary" | "whatsapp" | "outline";
@@ -10,6 +11,7 @@ interface WhatsAppButtonProps {
 }
 
 export function WhatsAppButton({
+  href,
   keyword = "Sky Flix",
   label = "Falar no WhatsApp",
   variant = "whatsapp",
@@ -33,7 +35,7 @@ export function WhatsAppButton({
 
   return (
     <a
-      href={whatsappUrl(keyword)}
+      href={href ?? whatsappUrl(keyword)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${label} via WhatsApp`}
